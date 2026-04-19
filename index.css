@@ -1,0 +1,271 @@
+:root {
+    --bg: #0f0f12;
+    --bg-card: #18181c;
+    --border: #2c2c35;
+    --text: #e4e4e7;
+    --text-muted: #71717a;
+    --accent: #e11d48;
+    --accent-light: rgba(225, 29, 72, 0.1);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- Layout --- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: 60px 0;
+}
+
+/* --- Header --- */
+header {
+    background: rgba(15, 15, 18, 0.9);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--text);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+/* --- Section Titles --- */
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+
+.vedio{
+  width: 400px;
+  margin-left: 430px;
+  margin-top: 70px;
+  margin-bottom: 40px;
+  justify-content: center;
+  text-align: center;
+}
+
+.video-card {
+    background: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.video-card video {
+      width: 100%;
+      height: 180px; /* Fixed height for thumbnail look */
+      object-fit: cover; /* Video cut karke fit hogi */
+      display: block;
+}
+
+
+/* --- Auth Section (CSS Only Tabs) --- */
+.auth-container {
+    max-width: 450px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* Hide Radio Inputs */
+.auth-tabs input[type=radio] {
+    display: none;
+}
+
+/* Tab Labels */
+.tab-labels {
+    display: flex;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.tab-labels label {
+    width: 50%;
+    text-align: center;
+    padding: 16px;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+}
+
+.tab-labels label:hover {
+    color: var(--text);
+}
+
+/* Active State Underline */
+.tab-labels label::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+}
+
+/* Content Panels */
+.tab-content {
+    padding: 30px;
+    display: none;
+}
+
+/* The Magic: Show content based on checked radio */
+#login-tab:checked~.tab-labels label[for="login-tab"],
+#signup-tab:checked~.tab-labels label[for="signup-tab"] {
+    color: var(--text);
+}
+
+#login-tab:checked~.tab-labels label[for="login-tab"]::after,
+#signup-tab:checked~.tab-labels label[for="signup-tab"]::after {
+    transform: scaleX(1);
+}
+
+#login-tab:checked~.login-form,
+#signup-tab:checked~.signup-form {
+    display: block;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-input:focus {
+    border-color: var(--accent);
+}
+
+.form-input::placeholder {
+    color: #555;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background: #be123c;
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}

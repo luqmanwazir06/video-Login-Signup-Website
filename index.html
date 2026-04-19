@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamBox - Pure HTML/CSS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+        </div>
+        video
+      </a>
+      
+      <nav class="nav-links">
+        <a href="#videos">Videos</a>
+        <a href="#auth">Account</a>
+      </nav>
+
+      <a href="#auth" class="btn-primary">Sign Up</a>
+    </div>
+  </header>
+
+  <div class="vedio">
+    <div class="video-card">
+                <video src="../Recipies website/Tea.mp4" controls autoplay loop>video</video>
+                <div class="card-content">
+                    <h3>Free One Cup Chia</h3>
+                </div>
+            </div>
+  </div>
+
+  <!-- Auth Section -->
+  <section id="auth">
+    <div class="container">
+      <h2 class="section-title" style="text-align: center;">Access Your Account</h2>
+      
+      <div class="auth-container">
+        <!-- Radio Inputs for Tab Switching (Hidden) -->
+        <input type="radio" id="login-tab" name="auth-tabs" checked>
+        <input type="radio" id="signup-tab" name="auth-tabs">
+        
+        <!-- Tab Labels -->
+        <div class="tab-labels">
+          <label for="login-tab">Login</label>
+          <label for="signup-tab">Sign Up</label>
+        </div>
+
+        <!-- Login Form Content -->
+        <div class="tab-content login-form">
+          <form action="#" method="POST">
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" class="form-input" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" class="form-input" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="btn-submit">Login</button>
+          </form>
+        </div>
+
+        <!-- Signup Form Content -->
+        <div class="tab-content signup-form">
+          <form action="#" method="POST">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" class="form-input" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" class="form-input" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label>Create Password</label>
+              <input type="password" class="form-input" placeholder="Min 6 characters" required>
+            </div>
+            <button type="submit" class="btn-submit">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>2025 StreamBox. All rights reserved. Pure HTML & CSS Design.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
